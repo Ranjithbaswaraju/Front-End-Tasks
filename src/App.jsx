@@ -2,38 +2,26 @@
 
 import { useState } from 'react'
 import './App.css'
-import CardComponent from './Components/CardComponent'
+import RegistrationTask from './Components/Registraion'
 
 function App() {
-const[showProfile,setShowProfile]=useState("")
-
-const user={
-  name:"Jane Dow",
-  address:"New York City",
-  age:24,
-  avatar:
-  "https://i.pravatar.cc/150?img=5"
-}
+  const[name,setName]=useState("")
+    const[email,setEmail]=useState("")
+    const[age,setAge]=useState("")
+    const[hobbies,setHobbies]=useState([""])
 
   return (
-    <>  
-    <div>
-      <button onClick={()=>setShowProfile(!showProfile)}>
-        {showProfile ? "Hide Profile" :"Show Profile"}
-      </button>
-
-      {
-        showProfile && (
-          <CardComponent
-          name={user.name}
-          age={user.age}
-          address={user.address}
-          avatar={user.avatar}
-          />
-        )
-      }
-    </div>
-      
+    <>
+      <RegistrationTask
+      name={name}
+      setName={setName}
+      email={email}
+      setEmail={setEmail}
+      age={age}
+      setAge={setAge}
+      hobbies={hobbies}
+      setHobbies={setHobbies}
+      />
     </>
   )
 }
